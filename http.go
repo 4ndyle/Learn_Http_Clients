@@ -6,13 +6,18 @@ import (
 	"net/http"
 )
 
-func getIssueData() ([]byte, error) {
-	res, err := http.Get("https://api.boot.dev/v1/courses_rest_api/learn-http/issues")
+func getIssueData(url string) ([]byte, error) {
+	res, err := http.Get(url)
 	if err != nil {
 		return nil, fmt.Errorf("error creating request: %w", err)
 	}
 	defer res.Body.Close()
 
 	data, err := io.ReadAll(res.Body)
-	return data, err
+
+	if err != nil {
+		return nil, fmt.Errorf("error reading response: %w", err)
+	}
+
+	return data, nil
 }
