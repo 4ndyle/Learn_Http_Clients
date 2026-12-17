@@ -41,16 +41,16 @@ func Test(t *testing.T) {
 	failCount := 0
 
 	for _, test := range testCases {
-		issues, _ := getIssues(test.url)
+		items, _ := getIssues(test.url)
 
-		if !reflect.DeepEqual(issues, test.expected) {
+		if !reflect.DeepEqual(items, test.expected) {
 			failCount++
 			t.Errorf(`---------------------------------
 URL:		%v
 Expecting:  %+v
 Actual:     %+v
 Fail
-`, test.url, test.expected, issues)
+`, test.url, test.expected, items)
 		} else {
 			passCount++
 			fmt.Printf(`---------------------------------
@@ -58,7 +58,7 @@ URL:		%v
 Expecting:  %+v
 Actual:     %+v
 Pass
-`, test.url, test.expected, issues)
+`, test.url, test.expected, items)
 		}
 	}
 

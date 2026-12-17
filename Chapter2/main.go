@@ -1,29 +1,26 @@
 package main
 
-import (
-	"encoding/json"
-	"fmt"
-	"net/http"
-)
+// import (
+// 	"encoding/json"
+// 	"fmt"
+// 	"net/http"
+// )
 
+// func getIssues(url string) ([]Issue, error) {
+// 	res, err := http.Get(url)
 
+// 	if err != nil {
+// 		return nil, fmt.Errorf("error creating request: %w", err)
+// 	}
 
-func getIssues(url string) ([]Issue, error) {
-	res, err := http.Get(url)
+// 	defer res.Body.Close()
 
-	if err != nil {
-		return nil, fmt.Errorf("error creating request: %w", err)
-	}
+// 	var issues []Issue
+// 	decoder := json.NewDecoder(res.Body)
 
+// 	if err := decoder.Decode(&issues); err != nil {
+// 		return issues, err
+// 	}
 
-	defer res.Body.Close()
-
-	var issues []Issue
-	decoder := json.NewDecoder(res.Body)
-
-	if err := decoder.Decode(&issues); err != nil {
-		return issues, err
-	}
-
-	return issues, nil
-}
+// 	return issues, nil
+// }
