@@ -1,26 +1,35 @@
 package main
 
-// import (
-// 	"encoding/json"
-// 	"fmt"
-// 	"net/http"
-// )
+import (
+	"fmt"
+)
 
-// func getIssues(url string) ([]Issue, error) {
-// 	res, err := http.Get(url)
+const baseUrl = "https://api.boot.dev"
 
-// 	if err != nil {
-// 		return nil, fmt.Errorf("error creating request: %w", err)
-// 	}
+func main() {
+	issues, err := getResources(baseUrl + "/v1/courses_rest_api/learn-http/issues?limit=1")
+	if err != nil {
+		fmt.Println("Error getting issues:", err)
+		return
+	}
+	fmt.Println("Issue:")
+	logResources(issues)
+	fmt.Println("---")
 
-// 	defer res.Body.Close()
+	projects, err := getResources(baseUrl + "/v1/courses_rest_api/learn-http/projects?limit=1")
+	if err != nil {
+		fmt.Println("Error getting projects:", err)
+		return
+	}
+	fmt.Println("Project:")
+	logResources(projects)
+	fmt.Println("---")
 
-// 	var issues []Issue
-// 	decoder := json.NewDecoder(res.Body)
-
-// 	if err := decoder.Decode(&issues); err != nil {
-// 		return issues, err
-// 	}
-
-// 	return issues, nil
-// }
+	users, err := getResources(baseUrl + "/v1/courses_rest_api/learn-http/users?limit=1")
+	if err != nil {
+		fmt.Println("Error getting users:", err)
+		return
+	}
+	fmt.Println("User:")
+	logResources(users)
+}

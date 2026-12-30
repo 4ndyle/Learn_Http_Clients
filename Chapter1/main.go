@@ -22,6 +22,7 @@ func main() {
 	fmt.Println(prettyData)
 }
 
+
 func prettify(data string) (string, error) {
 	var prettyJSON bytes.Buffer
 	err := json.Indent(&prettyJSON, []byte(data), "", "  ")
